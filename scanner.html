@@ -1,44 +1,329 @@
 <!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>企業說明會｜工作人員手機簽到</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#223c37">
+<title>116 春季企業說明會｜高速簽到 V10</title>
+<script src="config.js"></script>
 <script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
 <style>
-:root{--a:#a9522d;--ink:#302925;--muted:#756a63;--line:#e3d7cf;--ok:#245f44;--warn:#7b5618;--bad:#873535}
-*{box-sizing:border-box}body{margin:0;background:#f4f1ed;font-family:"Noto Sans TC","Microsoft JhengHei",sans-serif;color:var(--ink)}
-main{width:min(620px,calc(100% - 20px));margin:auto;padding:16px 0 45px}.card{background:#fff;border:1px solid var(--line);border-radius:19px;padding:19px;box-shadow:0 10px 28px rgba(55,38,27,.08)}
-h1{margin:0 0 5px;font-size:1.55rem}.sub{margin:0 0 16px;color:var(--muted);font-size:.9rem}
-label{display:block;font-weight:900;font-size:.9rem;margin:12px 0 5px}input,select{width:100%;min-height:47px;border:1px solid #d5c9c0;border-radius:11px;padding:10px;font:inherit;background:#fff}
-button{width:100%;min-height:49px;border:0;border-radius:11px;background:var(--a);color:#fff;font:inherit;font-weight:900;margin-top:12px;cursor:pointer}.secondary{background:#504945}.ghost{background:#eee8e4;color:#514944}
-#reader{margin-top:14px;border-radius:14px;overflow:hidden}.result{display:none;margin-top:14px;padding:16px;border-radius:12px}.ok{display:block;background:#e5f3eb;color:var(--ok)}.warn{display:block;background:#fff2da;color:var(--warn)}.err{display:block;background:#fae8e8;color:var(--bad)}
-.big{font-size:1.3rem;font-weight:900}.meta{margin-top:5px;line-height:1.65}.tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:17px}.tabs button{margin:0}.manual{margin-top:15px;padding-top:15px;border-top:1px dashed var(--line)}
-.hint{margin-top:13px;padding:11px;background:#f8f4f0;border-radius:10px;color:#6d625b;font-size:.86rem}
+:root{--bg:#f4f2ec;--ink:#26332f;--muted:#68736a;--line:#deded4;--forest:#223c37;--accent:#a9522d;--ok:#245f44;--warn:#825814;--bad:#963636}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif;line-height:1.45}main{max-width:640px;margin:auto;padding:22px 15px 40px}header{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:18px}h1{font-size:1.55rem;margin:0;letter-spacing:-.035em}h2{font-size:1.03rem;margin:0 0 10px}p{margin:0}.eyebrow{font-size:.78rem;font-weight:750;color:var(--muted);letter-spacing:.08em;margin-bottom:4px}.status{font-size:.78rem;border:1px solid var(--line);border-radius:99px;padding:7px 10px;font-weight:700;white-space:nowrap;background:white}.status.good{color:var(--ok);background:#e2f1e7}.status.bad{color:var(--warn);background:#fff1d5}.panel{border:1px solid var(--line);background:#fff;border-radius:18px;padding:16px;margin-bottom:12px;box-shadow:0 4px 15px #283b2810}.field{display:block;font-size:.85rem;font-weight:750;margin:12px 0 5px}input,select,button{font:inherit}input,select{width:100%;min-height:47px;border:1px solid #c9cfc6;border-radius:10px;padding:10px;background:white;color:var(--ink);font-size:16px}button{appearance:none;border:none;border-radius:11px;min-height:46px;padding:10px 14px;font-weight:750;background:var(--forest);color:#fff;cursor:pointer}button:disabled{opacity:.48;cursor:not-allowed}button.secondary{background:#eeeee7;color:var(--ink)}button.outline{background:#fff;border:1px solid #cfd6cb;color:var(--forest)}button.danger{background:#f7e6e3;color:var(--bad)}.actions{display:flex;gap:8px;margin-top:12px}.actions button{flex:1}.small{font-size:.82rem;color:var(--muted);line-height:1.6}.message{margin-top:10px;font-size:.85rem;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere}.message.error{color:var(--bad)}.sessionHero{background:var(--forest);color:white;border-radius:17px;padding:17px;margin-bottom:12px}.sessionHero .eyebrow{color:#bcd4c6}.sessionHero h2{font-size:1.65rem;margin:2px 0 4px}.sessionHero p{font-size:.9rem;color:#e3ece6}.locked{font-size:.8rem;background:#ffffff19;display:inline-block;padding:4px 8px;border-radius:5px;margin-top:10px}.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:12px}.stat{border:1px solid var(--line);background:#fff;border-radius:13px;padding:12px 8px;text-align:center}.stat strong{display:block;font-size:1.8rem;font-variant-numeric:tabular-nums;line-height:1.15;letter-spacing:-.05em}.stat span{font-size:.75rem;color:var(--muted)}.stat.pending strong{color:var(--accent)}#readerWrap{background:#172723;border-radius:13px;padding:8px;overflow:hidden;position:relative;min-height:100px}#reader{width:100%;overflow:hidden;border-radius:9px}#reader video{object-fit:cover}#cameraPlaceholder{color:#e1e9e2;font-size:.9rem;text-align:center;padding:30px 8px}#result{min-height:112px;border-radius:12px;padding:14px;margin:12px 0 0;background:#f1f2eb;color:var(--muted);display:grid;align-content:center;gap:4px;text-align:center;overflow-wrap:anywhere}#result strong{font-size:1.35rem;line-height:1.25}#result.ok{background:#e0f2e6;color:var(--ok)}#result.warn{background:#fff0d2;color:var(--warn)}#result.err{background:#fae7e5;color:var(--bad)}#result.offline{background:#e4eef9;color:#245482}.row{display:flex;gap:8px;align-items:center}.row input{flex:1;min-width:0}.row button{flex-shrink:0}.syncinfo{display:grid;gap:4px;margin-top:10px}.warning{padding:10px 12px;border-radius:10px;background:#fff0d2;color:#704b0d;margin:10px 0;font-size:.84rem;overflow-wrap:anywhere}details{margin-top:10px}summary{font-weight:700;cursor:pointer;font-size:.88rem}.queue-list{list-style:none;padding:0;margin:8px 0;font-size:.8rem;max-height:230px;overflow:auto}.queue-list li{white-space:pre-wrap;padding:8px 0;border-bottom:1px solid var(--line);overflow-wrap:anywhere}.footer{color:var(--muted);font-size:.78rem;margin:16px 4px}.hidden,[hidden]{display:none!important}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #a0c6b5;outline-offset:2px}
 </style>
 </head>
-<body><main><div class="card">
-<h1>工作人員手機簽到</h1><p class="sub">先選目前企業場次，再使用手機鏡頭掃學生個人 QR Code。</p>
-<label>工作人員密碼</label><input id="key" type="password">
-<label>目前簽到場次</label><select id="session"><option value="">場次載入中…</option></select>
-<div class="tabs"><button id="start">開啟相機掃描</button><button id="stop" class="secondary">停止相機</button></div>
-<div id="reader"></div><div id="result" class="result"></div>
-<div class="manual"><label>QR 掃不到？使用學號手動簽到</label><input id="studentId"><button id="manualBtn" class="ghost">手動簽到</button></div>
-<div class="hint">iPhone 建議 Safari；Android 建議 Chrome。工作人員切換企業場次後，請再次確認上方「目前簽到場次」。</div>
-</div></main>
+<body><main>
+<header><div><div class="eyebrow">NTUT CAREER SERVICES</div><h1>116 春季企業說明會｜高速簽到</h1></div><span id="net" class="status">尚未連線</span></header>
+<section class="panel" id="login">
+<h2>工作人員登入</h2>
+<label class="field" for="key">工作人員密碼</label>
+<input id="key" type="password" autocomplete="off" spellcheck="false" placeholder="輸入簽到密碼">
+<div class="actions"><button id="loginBtn">登入並載入場次</button></div>
+<p id="loginMsg" class="message" role="status"></p>
+</section>
+<section class="panel hidden" id="choose">
+<h2>選擇目前場次</h2>
+<label class="field" for="session">企業場次</label>
+<select id="session"><option value="">請選擇場次</option></select>
+<div id="chooseWarning" class="warning hidden"></div>
+<div class="actions"><button id="loadBtn">鎖定場次並載入名單</button><button id="logout" class="secondary">登出</button></div>
+<p id="chooseMsg" class="message" role="status"></p>
+</section>
+<section id="work" class="hidden">
+<div class="sessionHero"><div class="eyebrow" id="sessionId"></div><h2 id="company"></h2><p id="sessionMeta"></p><span class="locked" id="locked">場次已鎖定</span></div>
+<div class="stats"><div class="stat"><strong id="registered">—</strong><span>報名人數</span></div><div class="stat"><strong id="confirmed">—</strong><span>後端已確認</span></div><div class="stat pending"><strong id="pendingCount">0</strong><span>本機待同步</span></div></div>
+<section class="panel">
+<div id="readerWrap"><div id="cameraPlaceholder">開啟相機後，將 QR Code 對準畫面</div><div id="reader"></div></div>
+<div id="result" role="status" aria-live="polite"><strong id="resultTitle">等待掃描</strong><span id="resultMeta">先確認場次與名單</span></div>
+<div class="actions"><button id="start">開啟相機掃描</button><button id="stop" class="secondary">停止相機</button></div>
+</section>
+<section class="panel">
+<h2>手動學號簽到</h2>
+<form id="manualForm" class="row"><input id="studentId" aria-label="學號" placeholder="輸入學號" autocomplete="off" autocapitalize="characters" spellcheck="false"><button id="manualBtn" type="submit">簽到</button></form>
+<div class="actions"><button id="refresh" class="outline">更新名單</button><button id="finish" class="secondary">結束場次</button></div>
+<p class="small" style="margin-top:10px">查無 QR 或學號時，先更新名單；仍查無資料則請人工確認，不會直接補登未報名學生。</p>
+</section>
+</section>
+<section class="panel" id="queuePanel">
+<h2>同步與備援</h2>
+<div id="queueSummary" class="small">正在檢查裝置暫存資料…</div>
+<div class="syncinfo"><p id="syncMsg" class="message" role="status"></p><p id="lastSync" class="small"></p></div>
+<div class="actions"><button id="syncNow" class="outline" disabled>立即同步／重試</button><button id="export" class="secondary" disabled>匯出待同步</button></div>
+<details id="queueDetails" class="hidden"><summary>查看待同步／異常紀錄</summary><ul class="queue-list" id="queueList"></ul><button id="resolve" class="danger" disabled>管理員確認後移除異常</button></details>
+</section>
+<p class="footer">請使用一般模式的 Safari／Chrome，避免無痕模式。確認本機待同步為 0 後再離開網頁；活動結束請登出。摸彩券由工作人員會後人工發放。</p>
+</main>
 <script>
-const GAS_URL="https://script.google.com/macros/s/AKfycbyrk9C7Cul4fUIKwFhZd8fJ5xsp-JdmebLICIaAPuNBqNoxmjYLS0lfdhxYoRU8p6zqRw/exec";
-const $=id=>document.getElementById(id);let scanner=null,busy=false,lastToken="",lastAt=0;
-const esc=s=>String(s??"").replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;");
-function show(c,d){$("result").className=`result ${c}`;if(typeof d==="string"){$("result").textContent=d;return}$("result").innerHTML=`<div class="big">${esc(d.title)}</div><div class="meta">${esc(d.name||"")} ${d.studentId?"｜"+esc(d.studentId):""}<br>${esc(d.company||"")}<br>${esc(d.date||"")} ${esc(d.time||"")}${d.checkinTime?"<br>簽到："+esc(d.checkinTime):""}</div>`}
-async function loadSessions(){
- try{const r=await fetch(`${GAS_URL}?action=sessions&t=${Date.now()}`),d=await r.json();if(!d.ok)throw new Error(d.message);
- $("session").innerHTML='<option value="">請選擇場次</option>'+d.sessions.map(s=>`<option value="${esc(s.id)}">${esc(s.date)} ${esc(s.time)}｜${esc(s.company)}</option>`).join("");
- }catch(e){show("err",e.message)}
+"use strict";
+// 四頁共用 config.js。保留預設值供未設定時的提示與測試。
+const GAS_URL=String(window.NTUT_CONFIG?.GAS_URL||"請貼上測試版GAS網址").trim();
+const SYNC_MS=5000, REFRESH_MS=30000, BATCH_TRIGGER=10, BATCH_MAX=40, REQUEST_TIMEOUT=25000;
+const $=id=>document.getElementById(id);
+const state={db:null,key:"",dataset:"",sessions:[],active:null,byId:new Map(),byHash:new Map(),queue:[],registered:0,confirmed:0,ready:false,closed:false,scanLock:false,scanner:null,starting:false,stopping:false,syncing:false,refreshing:false,loading:false,finishing:false,lastGood:false,lastRoster:0,lastDecode:"",lastDecodeAt:0,audio:null};
+function normId(v){return String(v??"").trim().replace(/\s+/g,"").toUpperCase();}
+function normToken(v){let s=String(v??"").trim(),m=s.match(/[?&]token=([^&]+)/i);if(m){try{s=decodeURIComponent(m[1])}catch(_){s=m[1]}}return s;}
+async function sha256(s){const a=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(s));return Array.from(new Uint8Array(a),n=>n.toString(16).padStart(2,"0")).join("");}
+const uid=()=>crypto.randomUUID?crypto.randomUUID():Array.from(crypto.getRandomValues(new Uint8Array(16)),x=>x.toString(16).padStart(2,"0")).join("");
+const escText=(id,t)=>{$(id).textContent=t??"";};
+function hidden(id,v){$(id).classList.toggle("hidden",v);}
+function message(id,text,isError=false){escText(id,text);$(id).classList.toggle("error",isError);}
+function net(){const el=$("net");el.className="status "+(state.lastGood&&navigator.onLine?"good":"bad");el.textContent=!navigator.onLine?"離線":state.lastGood?"連線正常":"尚未確認連線";}
+function result(kind,title,meta=""){const el=$("result");el.className=kind;escText("resultTitle",title);escText("resultMeta",meta);}
+function errorText(e){return e?.message||String(e);}
+function setLastGood(v){state.lastGood=v;net();}
+function activeQueue(){return state.queue.filter(r=>r.dataset===state.dataset && r.sessionId===state.active?.id);}
+function currentQueue(){return state.queue.filter(r=>r.dataset===state.dataset);}
+function render(){
+ const active=!!state.active, auth=!!state.key, pending=state.queue.length, own=activeQueue();
+ hidden("login",auth);hidden("choose",!auth||active);hidden("work",!active);
+ $("loginBtn").disabled=state.loading||!state.db;
+ $("loadBtn").disabled=state.loading||!state.db;
+ $("logout").disabled=pending>0||state.loading;
+ $("start").disabled=!state.ready||state.closed||state.starting||!!state.scanner||state.stopping||state.finishing;
+ $("stop").disabled=(!state.scanner&&!state.starting)||state.stopping;
+ $("manualBtn").disabled=!state.ready||state.closed||state.scanLock||state.finishing;
+ $("refresh").disabled=!active||state.refreshing||state.syncing||state.finishing;
+ $("finish").disabled=!active||state.finishing||state.starting||state.stopping;
+ $("syncNow").disabled=!auth||!active||!own.length||state.syncing||state.refreshing||state.finishing;
+ $("export").disabled=!auth||!pending;
+ escText("queueSummary",pending?"此裝置尚有 "+pending+" 筆待同步紀錄（含異常）。":"此裝置目前沒有待同步紀錄。");
+ escText("registered",state.ready||state.closed?state.registered:"—");escText("confirmed",state.ready?state.confirmed:"—");escText("pendingCount",own.length);
+ if(active){
+  escText("sessionId","目前場次 · "+state.active.id);escText("company",state.active.company);
+  escText("sessionMeta",[state.active.date,state.active.time,state.active.venue].filter(Boolean).join("｜"));
+  escText("locked",state.closed?"簽到已關閉・保留待同步":"場次已鎖定");
+ }
+ const mismatch=state.queue.some(r=>r.dataset!==state.dataset);
+ let caution="";
+ if(auth&&!active&&pending){
+  caution=mismatch?"存在另一資料來源的暫存，請管理員匯出備份並使用原部署處理；暫不能開始新場次。":"有未完成的場次，請先選原場次並同步完畢。";
+ }
+ hidden("chooseWarning",!caution);escText("chooseWarning",caution);
+ hidden("queueDetails",!auth||!pending);
+ const list=$("queueList");list.replaceChildren();
+ if(auth&&pending){state.queue.forEach(r=>{const li=document.createElement("li");li.textContent=r.sessionId+"｜"+r.studentId+"｜"+new Date(r.scannedAt).toLocaleTimeString("zh-TW")+(r.error?"\n異常："+r.error:"｜待同步");list.append(li);});}
+ $("resolve").disabled=!auth||state.syncing||state.refreshing||!own.some(r=>r.error);
+ net();
 }
-function base(){const scannerKey=$("key").value.trim(),sessionId=$("session").value;if(!scannerKey){show("err","請輸入工作人員密碼。");return null}if(!sessionId){show("err","請先選擇目前場次。");return null}return{scannerKey,sessionId}}
-async function send(payload){if(busy)return;busy=true;try{const r=await fetch(GAS_URL,{method:"POST",body:JSON.stringify(payload)}),d=await r.json();if(!d.ok)throw new Error(d.message||"簽到失敗");show(d.duplicate?"warn":"ok",{title:d.duplicate?"已簽到":"簽到成功",...d});if(navigator.vibrate)navigator.vibrate(120)}catch(e){show("err",e.message);if(navigator.vibrate)navigator.vibrate([150,80,150])}finally{setTimeout(()=>busy=false,700)}}
-$("start").onclick=async()=>{const b=base();if(!b)return;try{if(scanner){try{await scanner.stop()}catch(_){}}scanner=new Html5Qrcode("reader");await scanner.start({facingMode:"environment"},{fps:10,qrbox:{width:240,height:240},aspectRatio:1},decoded=>{const now=Date.now();if(decoded===lastToken&&now-lastAt<2500)return;lastToken=decoded;lastAt=now;send({action:"checkin",...b,token:decoded})},()=>{})}catch(e){show("err","無法開啟相機："+e)}}
-$("stop").onclick=async()=>{if(scanner){try{await scanner.stop();await scanner.clear()}catch(_){}scanner=null}}
-$("manualBtn").onclick=()=>{const b=base();if(!b)return;const studentId=$("studentId").value.trim();if(!studentId){show("err","請輸入學號。");return}send({action:"manualCheckin",...b,studentId})}
-loadSessions();
-</script></body></html>
+function openDb(){return new Promise((resolve,reject)=>{
+ const req=indexedDB.open("NTUT_FAST_CHECKIN_V10",1);
+ req.onupgradeneeded=()=>{const db=req.result;if(!db.objectStoreNames.contains("queue"))db.createObjectStore("queue",{keyPath:"key"});};
+ req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error||new Error("無法開啟裝置儲存空間"));
+ req.onblocked=()=>reject(new Error("另一分頁正在使用舊版資料庫，請關閉後重試。"));
+});}
+function dbTransaction(mode,fn){return new Promise((resolve,reject)=>{
+ if(!state.db){reject(new Error("本機資料庫尚未就緒"));return}
+ const tx=state.db.transaction("queue",mode);let req;
+ try{req=fn(tx.objectStore("queue"))}catch(e){try{tx.abort()}catch(_){}reject(e);return}
+ tx.oncomplete=()=>resolve(req?.result);
+ tx.onabort=tx.onerror=()=>reject(tx.error||req?.error||new Error("本機儲存失敗"));
+});}
+async function readQueue(){const rows=await dbTransaction("readonly",s=>s.getAll());state.queue=rows.filter(r=>r.api===GAS_URL).sort((a,b)=>a.scannedAt.localeCompare(b.scannedAt));render();}
+async function addQueue(row){await dbTransaction("readwrite",s=>s.add(row));await readQueue();}
+async function mutateQueue(rows,remove=false){
+ // Compare eventId before applying updates, to avoid deleting another tab's newer record.
+ await new Promise((resolve,reject)=>{
+  const tx=state.db.transaction("queue","readwrite"),store=tx.objectStore("queue");
+  for(const row of rows){const q=store.get(row.key);q.onsuccess=()=>{if(q.result?.eventId===row.eventId){if(remove)store.delete(row.key);else store.put({...q.result,error:row.error||""});}};}
+  tx.oncomplete=resolve;tx.onabort=tx.onerror=()=>reject(tx.error||new Error("本機同步狀態寫入失敗"));
+ });await readQueue();
+}
+async function api(action,body={}){
+ if(!/^https:\/\/script\.google\.com\/macros\/s\/[^/]+\/exec\/?$/.test(GAS_URL))throw new Error("請先在 config.js 設定 GAS_URL（部署後的 /exec 網址）。");
+ const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),REQUEST_TIMEOUT);
+ try{
+  const response=await fetch(GAS_URL,{method:"POST",body:JSON.stringify({action,scannerKey:state.key,dataset:state.dataset,...body}),signal:controller.signal,cache:"no-store"});
+  if(!response.ok)throw new Error("HTTP "+response.status);
+  const data=await response.json();setLastGood(true);
+  if(!data.ok){const e=new Error(data.message||"後端處理失敗");e.server=true;throw e}
+  return data;
+ }catch(e){if(!e.server)setLastGood(false);throw e.name==="AbortError"?new Error("連線逾時，資料保留於裝置，稍後重試。"):e}
+ finally{clearTimeout(timer)}
+}
+function beep(kind){
+ try{
+  const a=state.audio;if(a?.state!=="running")return;
+  const tones=kind==="ok"?[880,1180]:kind==="warn"?[490,490]:[230,160];
+  tones.forEach((freq,i)=>{const o=a.createOscillator(),g=a.createGain(),t=a.currentTime+i*.12;o.frequency.value=freq;g.gain.setValueAtTime(.12,t);g.gain.exponentialRampToValueAtTime(.001,t+.10);o.connect(g);g.connect(a.destination);o.start(t);o.stop(t+.11)});
+ }catch(_){}
+ if(navigator.vibrate)navigator.vibrate(kind==="ok"?70:kind==="warn"?[60,50,60]:[160,80,160]);
+}
+function unlockAudio(){try{if(!state.audio)state.audio=new(window.AudioContext||window.webkitAudioContext)();state.audio.resume().catch(()=>{});}catch(_){}}
+async function login(){
+ if(state.loading)return;const key=$("key").value.trim();if(!key){message("loginMsg","請輸入工作人員密碼。",true);return}
+ state.loading=true;state.key=key; // keep login panel visible until authenticated
+ $("loginBtn").disabled=true;message("loginMsg","正在驗證並載入場次…");
+ try{
+  const info=await api("scannerSessions");
+  if(!Array.isArray(info.sessions)||!info.dataset)throw new Error("後端不是 V10 或回應格式異常。");
+  state.dataset=info.dataset;state.sessions=info.sessions;
+  const select=$("session");select.replaceChildren(new Option("請選擇場次",""));
+  info.sessions.forEach(s=>select.add(new Option(s.date+" "+s.time+"｜"+s.company+(s.checkinOpen?"（簽到開放）":"（簽到關閉）"),s.id)));
+  $("key").value="";
+  await readQueue();
+  const prev=currentQueue()[0];if(prev)select.value=prev.sessionId;
+  message("chooseMsg","請確認企業場次，開始前下載名單。");
+ }catch(e){state.key="";state.dataset="";message("loginMsg",errorText(e),true)}
+ finally{state.loading=false;render()}
+}
+function applyRoster(d){
+ if(d.dataset!==state.dataset||d.session?.id!==state.active?.id)throw new Error("場次或資料來源回應不一致。");
+ state.active=d.session;state.closed=!d.session.checkinOpen;state.registered=d.registered;
+ if(state.closed){state.ready=false;state.byId.clear();state.byHash.clear();result("warn","場次已關閉","等待管理員開放簽到；本機紀錄不會刪除。");stopCamera();return;}
+ if(!Array.isArray(d.roster))throw new Error("名單格式異常。");
+ state.byId=new Map();state.byHash=new Map();
+ d.roster.forEach(r=>{state.byId.set(normId(r.id),r);if(r.tokenHash){const old=state.byHash.get(r.tokenHash);state.byHash.set(r.tokenHash,old===undefined?r:null);}});
+ state.confirmed=d.checked;state.ready=true;state.lastRoster=Date.now();
+ escText("lastSync","名單更新："+new Date(d.serverTime).toLocaleTimeString("zh-TW"));
+}
+async function loadSession(){
+ if(state.loading)return;const id=$("session").value,s=state.sessions.find(x=>x.id===id);if(!s){message("chooseMsg","請選擇場次。",true);return}
+ state.loading=true;render();message("chooseMsg","下載名單中…");
+ try{
+  await readQueue();
+  if(state.queue.some(r=>r.dataset!==state.dataset||r.sessionId!==id))throw new Error("請先處理其他場次或資料來源的待同步紀錄。");
+  state.active=s;const d=await api("scannerInit",{sessionId:id});applyRoster(d);
+  if(!state.closed)result("","名單已載入","可以開啟相機或手動輸入學號");
+  message("syncMsg",activeQueue().length?"已恢復本機暫存紀錄。":"背景同步已就緒。");
+ }catch(e){state.active=null;state.ready=false;message("chooseMsg",errorText(e),true)}
+ finally{state.loading=false;render()}
+ if(state.active&&activeQueue().length)void sync();
+}
+async function refreshRoster(manual=false){
+ if(!state.active||state.refreshing||state.syncing||state.loading||state.finishing)return;
+ state.refreshing=true;const s=state.active.id;render();
+ try{
+  const d=await api("scannerSync",{sessionId:s});
+  if(state.active?.id===s)applyRoster(d);
+  if(manual&&!state.closed)result("","名單更新完成","可重新掃描或輸入學號");
+ }catch(e){
+  if(e.server&&/密碼|資料來源/.test(errorText(e))){state.ready=false;state.byId.clear();state.byHash.clear();state.closed=true;void stopCamera();result("err","授權已失效","請管理員處理，未同步資料仍保留。")}
+  message("syncMsg","名單更新失敗："+errorText(e),true);
+ }finally{state.refreshing=false;render();}
+}
+async function capture(raw,method){
+ if(!state.active||!state.ready||state.closed||state.scanLock||state.finishing)return;
+ state.scanLock=true;const sessionId=state.active.id;let student,hash="";
+ try{
+  if(method==="QR"){
+   const token=normToken(raw);if(!token)throw new Error("QR Code 無效。");
+   hash=await sha256(token);student=state.byHash.get(hash);
+  }else student=state.byId.get(normId(raw));
+  // 名單更新可能在 hash 等待期間完成，需再確認場次仍開放。
+  if(!state.active||state.active.id!==sessionId||state.closed||!state.ready)throw new Error("場次已停止，請確認。");
+  if(!student){result("err","查無有效報名","請更新名單後重試，或引導人工處理。");beep("err");return}
+  if(student.checked||activeQueue().some(e=>e.studentId===student.id)){
+   result("warn","本場次已簽到",student.name+"｜"+student.id);beep("warn");return;
+  }
+  const event={key:JSON.stringify([GAS_URL,state.dataset,sessionId,student.id]),api:GAS_URL,dataset:state.dataset,sessionId,studentId:student.id,tokenHash:hash,method,eventId:uid(),scannedAt:new Date().toISOString(),error:""};
+  // 等待 IndexedDB transaction complete 後才顯示成功（無網路等待）。
+  try{await addQueue(event)}catch(e){
+   await readQueue().catch(()=>{});
+   if(activeQueue().some(r=>r.studentId===student.id)){result("warn","本場次已簽到",student.name+"｜"+student.id);beep("warn");return}
+   throw e;
+  }
+  result(state.lastGood&&navigator.onLine?"ok":"offline","本機簽到成功",student.name+"｜"+student.id+" · 待背景同步");beep("ok");
+  if(method==="手動")$("studentId").value="";
+  if(activeQueue().filter(r=>!r.error).length>=BATCH_TRIGGER)void sync();
+ }catch(e){result("err","未完成本機簽到",errorText(e)+"；請勿直接放行，重新掃描或人工處理。");beep("err")}
+ finally{state.scanLock=false;render()}
+}
+async function sync(manual=false){
+ if(!state.active||!state.key||state.syncing||state.refreshing||state.loading||(!navigator.onLine&&!manual))return;
+ state.syncing=true;render();
+ try{
+  await readQueue();let rows=activeQueue().filter(r=>manual||!r.error).slice(0,BATCH_MAX);
+  if(!rows.length)return;
+  message("syncMsg","同步 "+rows.length+" 筆中…");
+  const d=await api("batchCheckin",{sessionId:state.active.id,events:rows.map(({eventId,studentId,tokenHash,method,scannedAt})=>({eventId,studentId,tokenHash,method,scannedAt}))});
+  if(d.dataset!==state.dataset||!Array.isArray(d.results))throw new Error("回應格式異常，保留紀錄。");
+  const responses=new Map();d.results.forEach(x=>{if(!responses.has(x.eventId))responses.set(x.eventId,x);});
+  const accepted=[],rejected=[];
+  rows.forEach(row=>{
+   const x=responses.get(row.eventId);
+   if(!x||normId(x.studentId)!==row.studentId)return; // 未確認的紀錄不可刪除
+   if(x.status==="accepted"||x.status==="duplicate"){accepted.push(row);const s=state.byId.get(row.studentId);if(s&&!s.checked){s.checked=true;state.confirmed++;}}
+   else if(x.status==="rejected")rejected.push({...row,error:x.message||"需人工核對"});
+  });
+  if(accepted.length)await mutateQueue(accepted,true);
+  if(rejected.length)await mutateQueue(rejected,false);
+  message("syncMsg","本批確認 "+accepted.length+" 筆；異常 "+rejected.length+" 筆"+(rows.length!==accepted.length+rejected.length?"；未確認紀錄保留待重試。":"。"),rejected.length>0);
+  if(rejected.length)result("warn","部分紀錄需處理","請查看同步與備援，不要結束場次。");
+  escText("lastSync","最近同步："+new Date(d.serverTime).toLocaleTimeString("zh-TW"));
+ }catch(e){
+  message("syncMsg","同步未完成："+errorText(e)+"（暫存仍保留）",true);
+  if(e.server&&/關閉簽到|密碼|資料來源/.test(errorText(e))){state.ready=false;state.byId.clear();state.byHash.clear();state.closed=true;void stopCamera();result("warn","簽到已暫停","請管理員確認後更新名單，再重試同步。");}
+ }finally{state.syncing=false;render()}
+}
+async function startCamera(){
+ if(!state.ready||state.closed||state.scanner||state.starting||state.finishing)return;
+ unlockAudio();state.starting=true;render();
+ try{
+  if(typeof Html5Qrcode==="undefined")throw new Error("QR 掃描函式庫尚未載入，請先連網重新整理。");
+  hidden("cameraPlaceholder",true);
+  const cameraSession=state.active.id;
+  const camera=new Html5Qrcode("reader",{formatsToSupport:[Html5QrcodeSupportedFormats.QR_CODE],verbose:false});
+  state.scanner=camera;
+  await camera.start({facingMode:"environment"},{fps:15,qrbox:(w,h)=>{const size=Math.max(100,Math.floor(Math.min(w,h)*.68));return{width:size,height:size};}},decoded=>{
+   if(state.scanner!==camera||state.active?.id!==cameraSession||state.stopping||state.finishing||state.scanLock||!state.ready||state.closed)return;
+   const now=Date.now(),token=normToken(decoded);
+   if(token===state.lastDecode&&now-state.lastDecodeAt<1500)return;
+   state.lastDecode=token;state.lastDecodeAt=now;
+   void capture(decoded,"QR");
+  },()=>{});
+  if(state.closed||!state.ready){await camera.stop();await camera.clear();state.scanner=null;hidden("cameraPlaceholder",false);}
+  else result("","等待掃描","QR Code 對準掃描框即可");
+ }catch(e){if(state.scanner){try{await state.scanner.stop()}catch(_){}try{await state.scanner.clear()}catch(_){}}state.scanner=null;hidden("cameraPlaceholder",false);result("err","無法啟動相機",errorText(e)+"；請確認 HTTPS 與相機權限。")}
+ finally{state.starting=false;render()}
+}
+async function stopCamera(){
+ if(state.starting||state.stopping||!state.scanner)return;
+ state.stopping=true;render();
+ try{await state.scanner.stop();await state.scanner.clear();}
+ catch(e){result("warn","停止相機時發生問題","請關閉分頁前先確認待同步數；必要時重新整理。")}
+ finally{state.scanner=null;state.stopping=false;hidden("cameraPlaceholder",false);state.lastDecode="";render()}
+}
+async function finish(){
+ if(state.finishing||state.scanLock||state.starting||state.stopping||state.refreshing||state.syncing){message("syncMsg","正在處理，請稍候再結束場次。");return}
+ state.finishing=true;render();
+ try{
+  await stopCamera();await readQueue();
+  if(activeQueue().length){await sync(true);await readQueue();}
+  if(state.queue.length){result("warn","尚有待同步紀錄","已停止掃描。請同步、核對異常或匯出備份後再結束。");return}
+  state.active=null;state.ready=false;state.closed=false;state.byId.clear();state.byHash.clear();state.lastDecode="";state.confirmed=0;state.registered=0;
+  message("chooseMsg","上一場已完成。請選擇下一個場次。");message("syncMsg","本機暫存已清空。");
+ }catch(e){message("syncMsg",errorText(e),true)}
+ finally{state.finishing=false;render()}
+}
+function downloadQueue(){
+ if(!state.key||!state.queue.length)return false;
+ const data={version:10,exportedAt:new Date().toISOString(),records:state.queue};
+ const url=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:"application/json"}));
+ const a=document.createElement("a");a.href=url;a.download="NTUT_V10_PENDING_"+new Date().toISOString().replace(/[:.]/g,"-")+".json";document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),10000);
+ message("syncMsg","已發起匯出（請確認下載成功）。檔案含學號及驗證雜湊，僅交管理員保管。");return true;
+}
+async function resolveErrors(){
+ if(!state.key||state.syncing||state.refreshing)return;
+ await readQueue();const rows=activeQueue().filter(r=>r.error);
+ if(!rows.length)return;
+ if(!confirm("僅管理員在確認已補登或不需認列後使用。先匯出備份，確認下載成功。要匯出 "+rows.length+" 筆異常及其他待同步紀錄的備份嗎？"))return;
+ if(!downloadQueue())return;
+ if(!confirm("請確認備份檔案已成功下載，且已逐筆核對或補登。確定從本機移除這 "+rows.length+" 筆異常紀錄？此操作無法復原。"))return;
+ try{await mutateQueue(rows,true);message("syncMsg","已依人工確認移除異常紀錄；請保管備份。")}catch(e){message("syncMsg",errorText(e),true)}
+}
+$("loginBtn").onclick=login;$("key").onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();void login();}};
+$("loadBtn").onclick=loadSession;$("logout").onclick=async()=>{await readQueue();if(state.queue.length)return;state.key="";state.dataset="";state.sessions=[];state.byId.clear();state.byHash.clear();setLastGood(false);message("loginMsg","已登出。");render()};
+$("start").onclick=startCamera;$("stop").onclick=stopCamera;
+$("manualForm").onsubmit=e=>{e.preventDefault();unlockAudio();const id=$("studentId").value.trim();if(!id){result("err","請輸入學號");return}void capture(id,"手動")};
+$("refresh").onclick=()=>{void refreshRoster(true)};$("finish").onclick=finish;$("syncNow").onclick=()=>{void sync(true)};$("export").onclick=downloadQueue;$("resolve").onclick=resolveErrors;
+window.addEventListener("online",()=>{net();if(state.active){void refreshRoster().then(()=>sync())}});
+window.addEventListener("offline",()=>{setLastGood(false);message("syncMsg","目前離線。已載入名單仍可簽到，資料暫存於裝置。")});
+window.addEventListener("beforeunload",e=>{if(state.queue.length||state.scanLock){e.preventDefault();e.returnValue="";}});
+document.addEventListener("visibilitychange",()=>{if(!document.hidden&&state.active){void refreshRoster().then(()=>sync())}});
+setInterval(()=>{if(state.active&&navigator.onLine&&!state.closed)void sync()},SYNC_MS);
+setInterval(()=>{if(state.active&&navigator.onLine)void refreshRoster()},REFRESH_MS);
+(async()=>{try{if(!window.isSecureContext||!window.indexedDB||!crypto.subtle)throw new Error("需要 HTTPS、Web Crypto 和 IndexedDB；不得使用無痕模式。");state.db=await openDb();await readQueue();message("loginMsg","請使用測試版 GAS 網址，登入後下載當前場次名單。");}
+catch(e){message("loginMsg",errorText(e),true);message("syncMsg","本機儲存不可用，禁止掃描。",true);state.db=null}finally{render()}})();
+</script>
+</body>
+</html>
