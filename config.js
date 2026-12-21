@@ -3,7 +3,7 @@
  */
 window.NTUT_CONFIG = Object.freeze({
   GAS_URL: "https://script.google.com/macros/s/AKfycbwtk7eqeeZBQUwF5uQYW--mZP4hNmmw-28_UXjq92UtOk-OOPUfMbrNS7AQCGmx9Kdy/exec", // 貼上測試 GAS 網頁應用程式 /exec 網址，正式上線再改為正式網址
-  BANNER_URL: "https://drive.google.com/file/d/13139EMvcXjIVudFHEYOU2KxSIz0E9SqL/view?usp=sharing", // 選填：正式春季主視覺 HTTPS 圖片網址；留空使用文字版 Banner
+  BANNER_URL: "", // 選填：正式春季主視覺 HTTPS 圖片網址；留空使用文字版 Banner
   EVENT_DATE: "", // 選填：例如正式活動起訖日期；留空由目前開放的場次顯示日期
   VENUE: "第六教學大樓－國際會議廳",
   LINE_URL: "https://line.me/R/ti/p/@ntutjob"
