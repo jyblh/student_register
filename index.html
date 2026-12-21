@@ -66,7 +66,20 @@ function setupBanner(){
  if(cfg.VENUE)$("venue").textContent=cfg.VENUE;
  if(/^https:\/\//i.test(cfg.LINE_URL||""))$("lineLink").href=cfg.LINE_URL;
 }
-function groupKey(s){return String(s.date||"")+"｜"+String(s.weekday||"")}
+function groupKey(s){
+  const raw = String(s.date || "")
+    .normalize("NFKC")
+    .trim()
+    .replace(/\s+/g, "");
+
+  const match = raw.match(/^0?(\d{1,2})\/0?(\d{1,2})$/);
+
+  if(match){
+    return `${Number(match[1])}/${Number(match[2])}`;
+  }
+
+  return raw;
+}
 function msg(id,kind,text){$(id).className="status "+kind;$(id).textContent=text}
 function setBusy(v){busy=v;["studentId","name","department","otherDepartment","grade","email"].forEach(id=>$(id).disabled=v);render()}
 function groupSessions(){const m=new Map();sessions.forEach(s=>{const k=groupKey(s);if(!m.has(k))m.set(k,[]);m.get(k).push(s)});return m}
