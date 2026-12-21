@@ -1,157 +1,22 @@
-<!DOCTYPE html>
-<html lang="zh-Hant">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>115 秋季企業說明會｜學生報名</title>
-<style>
-:root{
- --black:#0b0b0d;--ink:#171717;--muted:#5f6470;--blue:#123cff;--green:#06c763;--pink:#f2a3ea;
- --soft:#f7f7fb;--line:#e8e8f2;--white:#fff;--danger:#c83939;
-}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{
- margin:0;color:var(--ink);
- font-family:"Noto Sans TC","Microsoft JhengHei",Arial,sans-serif;
- background:
- radial-gradient(circle at 8% 12%,rgba(6,199,99,.10),transparent 23%),
- radial-gradient(circle at 90% 18%,rgba(242,163,234,.18),transparent 28%),
- radial-gradient(circle at 72% 72%,rgba(18,60,255,.08),transparent 29%),
- linear-gradient(180deg,#fff,#f8f8fc 52%,#fff);
- line-height:1.7;
-}
-a{color:inherit}
-.page{overflow:hidden}
-.wrap{width:min(1120px,calc(100% - 30px));margin:auto}
-.hero{padding:24px 0 0}
-.hero img{
- display:block;width:100%;height:auto;border-radius:28px;border:3px solid var(--black);
- box-shadow:9px 9px 0 var(--black);background:#111;
-}
-.quick{
- display:grid;grid-template-columns:repeat(3,1fr);gap:14px;
- margin:-12px 0 38px;position:relative;z-index:3;
-}
-.quick a{
- text-decoration:none;background:#fff;border:2px solid var(--black);border-radius:17px;padding:15px 17px;
- box-shadow:6px 6px 0 var(--black);font-weight:900;transition:.15s;
-}
-.quick a:hover{transform:translate(-2px,-2px);box-shadow:8px 8px 0 var(--black)}
-.quick small{display:block;font-size:11px;letter-spacing:.1em;color:var(--blue);font-weight:900}
-.quick .q2 small{color:#cc59c1} .quick .q3 small{color:var(--green)}
-.quick span{display:block;margin-top:3px;font-size:15px}
-.intro{display:grid;grid-template-columns:1.15fr .85fr;gap:20px;margin-bottom:24px}
-.info-main,.event-info{
- background:#fff;border:1px solid var(--line);border-radius:26px;padding:26px;box-shadow:0 16px 38px rgba(18,24,40,.07)
-}
-.eyebrow{font-weight:900;letter-spacing:.12em;color:var(--green);font-size:12px}
-.info-main h1{margin:7px 0 10px;font-size:clamp(27px,4vw,40px);line-height:1.2}
-.info-main p{margin:0;color:#4e5360}
-.event-info{display:grid;gap:12px}
-.fact{border:2px solid var(--black);border-radius:16px;padding:14px 15px;box-shadow:4px 4px 0 var(--black)}
-.fact b{display:block;font-size:12px;color:var(--blue);letter-spacing:.06em}.fact strong{font-size:18px}
-.notice{
- background:#111;color:#fff;border:3px solid #111;border-radius:23px;padding:20px 22px;
- box-shadow:8px 8px 0 var(--pink);margin:24px 0 32px;
-}
-.notice strong{font-size:18px}.notice p{margin:5px 0 0;color:#ddd;font-size:14px}
-.section-head{display:flex;justify-content:space-between;align-items:end;gap:10px;margin:38px 0 13px}
-.section-head h2{margin:0;font-size:25px}.section-head span{font-size:11px;font-weight:900;color:var(--blue);letter-spacing:.12em}
-.form-card{
- display:grid;grid-template-columns:.7fr 1.3fr;gap:24px;background:#fff;border:2px solid var(--black);
- border-radius:26px;padding:25px;box-shadow:8px 8px 0 var(--black);margin-bottom:28px;
-}
-.form-aside{background:#111;color:#fff;border-radius:19px;padding:22px;position:relative;overflow:hidden}
-.form-aside:after{content:"+";position:absolute;right:-12px;bottom:-58px;font:190px Impact;color:rgba(6,199,99,.20)}
-.form-aside h3{margin:0 0 8px;color:var(--pink);font-size:24px}.form-aside p{margin:0;color:#ddd;font-size:14px;position:relative;z-index:1}
-.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:13px}.full{grid-column:1/-1}
-label.field{display:block;font-weight:900;font-size:14px;margin-bottom:5px}
-input,select{
- width:100%;min-height:47px;border:2px solid var(--black);border-radius:12px;padding:10px 12px;background:#fff;font:inherit;outline:none
-}
-input:focus,select:focus{box-shadow:4px 4px 0 var(--pink)}
-.date-block{margin-bottom:22px}
-.date-head{
- display:inline-block;background:var(--green);border:2px solid var(--black);box-shadow:4px 4px 0 var(--black);
- border-radius:999px;padding:6px 12px;font-weight:900;margin-bottom:12px
-}
-.sessions{display:grid;grid-template-columns:repeat(2,1fr);gap:13px}
-.session{
- display:block;position:relative;background:#fff;border:2px solid var(--black);border-radius:18px;padding:16px;
- box-shadow:5px 5px 0 var(--black);cursor:pointer;transition:.15s;
-}
-.session:hover{transform:translate(-2px,-2px);box-shadow:7px 7px 0 var(--black)}
-.session.selected{background:#f1fff7;box-shadow:6px 6px 0 var(--green)}
-.session.full{opacity:.48;cursor:not-allowed;background:#eee}
-.session input{position:absolute;opacity:0;pointer-events:none}
-.s-top{display:flex;justify-content:space-between;gap:8px;align-items:start}
-.time{font-weight:900;color:var(--blue);font-size:14px}
-.seat{font-size:11px;font-weight:900;border-radius:999px;padding:4px 8px;background:#f1edff;color:var(--blue);white-space:nowrap}
-.company{font-size:18px;font-weight:950;margin-top:8px;line-height:1.35}
-.meta{font-size:13px;color:var(--muted);margin-top:4px}
-.choose{margin-top:11px;font-weight:900;font-size:13px;color:#ca55bf}
-.session.selected .choose{color:var(--green)}
-.summary{
- display:flex;justify-content:space-between;gap:12px;align-items:center;background:#111;color:#fff;border-radius:18px;
- padding:15px 17px;margin-top:18px;
-}
-.summary b{color:var(--pink);font-size:20px}
-.submit{
- border:3px solid var(--black);border-radius:16px;background:var(--green);color:#fff;
- min-height:54px;padding:0 22px;font:inherit;font-weight:950;font-size:17px;box-shadow:6px 6px 0 var(--black);cursor:pointer
-}
-.submit:hover{transform:translate(-2px,-2px);box-shadow:8px 8px 0 var(--black)}.submit:disabled{opacity:.55;transform:none}
-.status{display:none;margin-top:16px;padding:14px 16px;border:2px solid var(--black);border-radius:14px;white-space:pre-line;font-weight:700}
-.status.ok{display:block;background:#e9fff3}.status.err{display:block;background:#fff0f0;color:#8b3434}
-.footer{text-align:center;color:#777;font-size:12px;padding:22px 0 44px}
-@media(max-width:850px){
- .quick{grid-template-columns:1fr}.intro,.form-card{grid-template-columns:1fr}.sessions{grid-template-columns:1fr}
-}
-@media(max-width:600px){
- .wrap{width:calc(100% - 20px)}.hero{padding-top:10px}.hero img{border-radius:18px;box-shadow:5px 5px 0 #111}
- .form-grid{grid-template-columns:1fr}.full{grid-column:auto}.form-card{padding:15px;box-shadow:5px 5px 0 #111}
- .summary{display:block}.summary .submit{width:100%;margin-top:12px}.section-head{display:block}
-}
-</style>
-</head>
-<body>
-<main class="page">
-<div class="wrap">
-<section class="hero"><img src="https://rnd.ntut.edu.tw/var/file/42/1042/img/675317493.png" alt="115秋季校園徵才系列活動主視覺 WHAT'S NEXT?"></section>
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#224239"><title>116 春季企業說明會｜學生報名</title><script src="config.js"></script><style>
+:root{--bg:#f5f3ed;--card:#fff;--ink:#25372f;--muted:#616f65;--forest:#224239;--green:#31634f;--accent:#d2a548;--line:#dedfd5;--soft:#edf1e9;--orange:#9c512c;--danger:#9f3535;--shadow:0 8px 26px #25372f0b}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif;line-height:1.58}button,input,select{font:inherit}button,a{-webkit-tap-highlight-color:transparent}a{color:var(--forest)}button,a,input,select{outline-offset:4px}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #b1ccbc}button{cursor:pointer;border:0}button:disabled{opacity:.45;cursor:not-allowed}a{text-decoration:none}h1,h2,h3,p{margin:0}main{width:min(1100px,calc(100% - 40px));margin:0 auto;padding:24px 0 45px}.topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px}.brand{font-weight:850;letter-spacing:.06em;display:flex;align-items:center;gap:9px;font-size:.82rem}.brand-mark{display:inline-block;background:var(--forest);color:white;padding:5px 8px;border-radius:5px;letter-spacing:.04em}.topnav{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.topnav a{font-size:.86rem;font-weight:700;padding:7px 10px;border-radius:7px}.topnav a:hover,.topnav .current{background:#e1e8dd}.hero{color:#fff;background:var(--forest);border-radius:22px;overflow:hidden;position:relative;box-shadow:var(--shadow)}.hero-inner{padding:36px 38px 34px;display:grid;grid-template-columns:1.35fr .65fr;gap:20px;align-items:center}.hero-eyebrow{color:#d4dfd4;font-size:.79rem;letter-spacing:.10em;font-weight:750}.hero h1{font-size:clamp(2rem,5.7vw,3.6rem);line-height:1.15;letter-spacing:-.04em;margin:10px 0 14px}.hero h1 em{color:#f3ce81;font-style:normal}.hero p{color:#e5eae5;font-size:.95rem;max-width:610px}.hero-img{display:block;width:100%;height:auto}.hero-facts{display:grid;gap:10px;align-content:center;border-left:1px solid #ffffff35;padding-left:20px}.hero-facts small{color:#c6d2ca;display:block;font-weight:550;font-size:.78rem}.hero-facts strong{display:block;font-size:1.03rem;color:white;margin-top:3px}.quick{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:13px 0 24px}.quick a{display:flex;flex-direction:column;justify-content:center;gap:3px;background:#fff;border:1px solid var(--line);box-shadow:var(--shadow);padding:15px 18px;border-radius:13px;font-weight:800}.quick a:hover{background:var(--soft);border-color:#83a798}.quick small{font-size:.75rem;color:var(--muted);font-weight:500}.section-head{display:flex;justify-content:space-between;align-items:end;gap:12px;margin:29px 0 11px}.section-head h2{font-size:1.38rem;letter-spacing:-.02em}.section-head small{color:var(--muted)}.card{background:white;border:1px solid var(--line);border-radius:17px;padding:21px;box-shadow:var(--shadow)}.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.full{grid-column:1/-1}label.field{display:block;font-weight:760;font-size:.89rem;margin-bottom:5px}input:not([type=checkbox]),select{width:100%;border:1px solid #cfd5cb;min-height:45px;border-radius:9px;background:white;padding:9px 11px;color:var(--ink);font-size:16px}input[disabled],select[disabled]{background:#f4f4ef}input::placeholder{color:#858c84}.hint{font-size:.84rem;color:var(--muted);margin-top:7px}.notice{border-left:4px solid var(--accent);background:#faf6e6;border-radius:5px 12px 12px 5px;padding:14px 17px;font-size:.9rem;margin:12px 0;color:#604a20}.btn{display:inline-flex;align-items:center;justify-content:center;text-align:center;min-height:45px;border-radius:10px;padding:10px 17px;background:var(--forest);color:white;font-weight:800;white-space:nowrap;border:1px solid transparent;font-size:.95rem}.btn:hover:not(:disabled){background:#305c4f}.btn.secondary{background:var(--soft);color:var(--forest);border-color:var(--line)}.btn.secondary:hover:not(:disabled){background:#e0e8de}.btn.outline{background:#fff;color:var(--forest);border-color:#cfd5cb}.status{padding:13px 15px;border-radius:10px;white-space:pre-line;overflow-wrap:anywhere;font-size:.92rem;margin-top:13px}.status:empty{display:none}.status.ok{background:#e7f3e8;color:#1e573c}.status.err{background:#fae7e5;color:var(--danger)}.status.warn{background:#fff0d1;color:#725419}.status.info{background:#eef1ec;color:#43594c}.footer{margin-top:32px;padding:17px 0;text-align:center;font-size:.78rem;color:var(--muted);border-top:1px solid var(--line)}[hidden]{display:none!important}.empty{border:1px dashed #ccd2c7;padding:28px 16px;text-align:center;color:var(--muted);border-radius:13px;background:#fff}.toolbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.toolbar input,.toolbar select{width:auto;max-width:100%;min-height:41px}.toolbar button{min-height:41px}.badge{display:inline-block;border-radius:99px;padding:4px 9px;font-weight:700;font-size:.75rem;white-space:nowrap;background:#edf1e9;color:var(--green)}.badge.off{background:#efefeb;color:#707971}.badge.warn{background:#fff0cc;color:#76551c}.loading{color:var(--muted);padding:20px 0}.visually-hidden{position:absolute;width:1px;height:1px;margin:-1px;padding:0;border:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}
+@media(max-width:720px){main{width:calc(100% - 24px);padding-top:14px}.hero-inner{padding:24px;grid-template-columns:1fr;gap:24px}.hero-facts{grid-template-columns:1fr 1fr;padding:15px 0 0;border-left:0;border-top:1px solid #ffffff35}.quick{grid-template-columns:1fr 1fr;gap:8px}.quick a:last-child{grid-column:1/-1}.card{padding:16px}.topbar{align-items:flex-start}.topnav{gap:2px;justify-content:flex-end}.topnav a{padding:5px 7px}.section-head{align-items:start;flex-direction:column;gap:3px}}
+@media(max-width:460px){.form-grid{grid-template-columns:1fr}.full{grid-column:auto}.hero-inner{padding:23px 19px}.hero-facts{grid-template-columns:1fr}.hero h1{font-size:2.1rem}.topbar{flex-wrap:wrap}.topnav{justify-content:flex-start}.quick a{padding:12px}.btn{white-space:normal}.card{padding:15px}}
 
-<nav class="quick" aria-label="學生快速入口">
-<a href="#register"><small>REGISTRATION</small><span>立即報名企業說明會</span></a>
-<a class="q2" href="query.html"><small>MY REGISTRATION</small><span>查詢報名／補寄 QR</span></a>
-<a class="q3" href="https://line.me/R/ti/p/@ntut_teamcareer" target="_blank" rel="noopener"><small>LINE @ntut_teamcareer</small><span>活動問題與最新公告</span></a>
-</nav>
-
-<section class="intro">
-<div class="info-main">
-<div class="eyebrow">WHAT'S NEXT? · STUDENT REGISTRATION</div>
-<h1>115 秋季企業說明會<br>學生線上報名</h1>
-<p>選擇想參加的企業場次，完成報名後系統將寄送個人簽到 QR Code。每位學生只會有一張 QR，所有已報名場次皆使用同一張。</p>
-</div>
-<div class="event-info">
-<div class="fact"><b>EVENT DATE</b><strong>2026 / 10 / 12 – 10 / 15</strong></div>
-<div class="fact"><b>VENUE</b><strong>第六教學大樓國際會議廳</strong></div>
-</div>
-</section>
-
-<section class="notice">
-<strong>報名前請確認場次時間</strong>
-<p>請於實際可出席的場次完成報名。活動當天請準備報名確認信中的個人 QR Code，供工作人員手機掃描簽到。</p>
-</section>
-
-<div id="register" class="section-head"><h2>STEP 01｜填寫學生資料</h2><span>STUDENT PROFILE</span></div>
-<section class="form-card">
-<aside class="form-aside"><h3>基本資料</h3><p>學號會作為你的主要識別資料。請使用可正常收信的 Email，以便接收報名通知與個人 QR Code。</p></aside>
-<div class="form-grid">
-<div><label class="field">學號</label><input id="studentId" autocomplete="off" placeholder="請輸入學號"></div>
-<div><label class="field">姓名</label><input id="name" autocomplete="name" placeholder="請輸入姓名"></div>
-<div>
-<label class="field">系所</label>
-<select id="department">
+.datebar{display:flex;gap:8px;overflow:auto;padding:4px 0 10px;scrollbar-width:thin}.date-btn{flex:0 0 auto;min-width:84px;text-align:left;background:white;border:1px solid var(--line);padding:10px 13px;border-radius:11px;font-weight:800;color:var(--forest)}.date-btn span{display:block;font-size:.73rem;font-weight:550;color:var(--muted)}.date-btn[aria-pressed=true]{background:var(--forest);color:white;border-color:var(--forest)}.date-btn[aria-pressed=true] span{color:#d2e3d7}.session-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.session{display:grid;grid-template-columns:1fr auto;align-content:space-between;gap:13px;cursor:pointer;background:#fff;border:1px solid var(--line);border-radius:15px;padding:17px;min-height:165px;transition:.12s}.session:hover:not(.disabled){border-color:#6e9c89;box-shadow:var(--shadow)}.session.selected{border-color:var(--green);box-shadow:0 0 0 1px var(--green);background:#f0f7ee}.session.disabled{cursor:not-allowed;background:#f5f5f2;color:#737a73}.session .company{font-weight:850;font-size:1.15rem;overflow-wrap:anywhere;line-height:1.35;margin:8px 0}.session .time{font-size:.86rem;font-weight:750;color:var(--green)}.session .venue{font-size:.81rem;color:var(--muted)}.session input{accent-color:var(--green);width:21px;height:21px;margin:0;align-self:start}.session .selectlabel{font-weight:750;color:var(--green);font-size:.85rem;grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;gap:6px}.selection{display:flex;align-items:center;justify-content:space-between;gap:14px;background:var(--forest);color:white;padding:17px 20px;border-radius:16px;margin-top:16px;position:sticky;bottom:8px;z-index:2;box-shadow:0 7px 25px #223c372e}.selection b{font-size:1.55rem;color:#f4cd7f;font-variant-numeric:tabular-nums}.selection .btn{background:#eacd88;color:#20362e}.selection .btn:hover:not(:disabled){background:#f5dca0}.selection-list{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:7px}.selection-list li{display:flex;align-items:center;justify-content:space-between;gap:8px;background:#f6f8f2;padding:8px 11px;border-radius:8px;font-size:.88rem}.remove{background:none;color:var(--orange);font-weight:750;padding:5px;flex-shrink:0}.selection-detail{padding:15px;margin-top:12px}.selection-detail summary{font-weight:750;cursor:pointer}.selection-detail summary::marker{color:var(--green)}@media(max-width:580px){.session-grid{grid-template-columns:1fr}.session{min-height:135px}.selection{padding:12px 13px;font-size:.84rem;bottom:5px}.selection .btn{padding:10px 12px;font-size:.86rem}}
+</style></head><body><main>
+<header class="topbar"><div class="brand"><span class="brand-mark">NTUT</span> 校園徵才｜116 春季</div><nav class="topnav"><a class="current" href="index.html">學生報名</a><a href="query.html">報名查詢</a></nav></header>
+<section class="hero"><img class="hero-img" id="banner" alt="一見傾薪 · 2027 春季校園徵才" hidden><div class="hero-inner"><div><div class="hero-eyebrow">2027 春季校園徵才系列活動</div><h1>一見<em>傾薪</em><br>企業說明會</h1><p>探索企業、了解職缺及職涯方向。選擇希望參加的場次，完成線上報名後使用個人 QR Code 入場。</p></div><div class="hero-facts"><div><small id="dateLabel">目前開放場次日期</small><strong id="eventDate">場次載入中</strong></div><div><small>活動地點</small><strong id="venue">第六教學大樓－國際會議廳</strong></div></div></div></section>
+<nav class="quick" aria-label="學生入口"><a href="#register">立即報名 <small>填寫資料與選擇場次</small></a><a href="query.html">查詢報名／QR 補寄 <small>找回個人簽到 QR Code</small></a><a id="lineLink" href="https://line.me/R/ti/p/@ntutjob" target="_blank" rel="noopener noreferrer">活動 LINE <small>活動問題與最新公告</small></a></nav>
+<div class="notice">每位學生使用同一張個人 QR Code，適用所有已報名的企業說明會。請依實際可出席的時間報名，開場 20 分鐘後不得入場。</div>
+<form id="registrationForm" novalidate>
+<div id="register" class="section-head"><h2>填寫基本資料</h2><small>請使用可正常收信的 Email</small></div>
+<section class="card"><div class="form-grid">
+<div><label class="field" for="studentId">學號</label><input id="studentId" autocomplete="off" autocapitalize="characters" placeholder="請輸入學號" required></div>
+<div><label class="field" for="name">姓名</label><input id="name" autocomplete="name" placeholder="請輸入姓名" required></div>
+<div><label class="field" for="department">系所</label><select id="department" required>
 <option value="">請選擇系所</option>
 <optgroup label="機電學院">
 <option>機電科技博士班</option><option>製造科技研究所</option><option>自動化科技研究所</option><option>機械工程系</option><option>車輛工程系</option><option>能源與冷凍空調工程系</option><option>五年制專科部智慧自動化工程科</option>
@@ -175,84 +40,78 @@ input:focus,select:focus{box-shadow:4px 4px 0 var(--pink)}
 <option>人工智慧科技碩、博士學位學程</option><option>資訊安全碩、博士學位學程</option><option>半導體科技碩士學位學程</option>
 </optgroup>
 <option value="其他">其他（自行填寫）</option>
-</select>
-<div id="otherDepartmentWrap" style="display:none;margin-top:8px"><input id="otherDepartment" placeholder="請輸入系所／學位學程名稱"></div>
-</div>
-<div><label class="field">年級</label><select id="grade"><option value="">請選擇</option><option>大一</option><option>大二</option><option>大三</option><option>大四</option><option>碩一</option><option>碩二</option><option>其他</option></select></div>
-<div class="full"><label class="field">Email</label><input id="email" type="email" autocomplete="email" placeholder="請輸入可正常收信的 Email"></div>
-</div>
-</section>
-
-<div class="section-head"><h2>STEP 02｜選擇企業場次</h2><span>SESSION SELECTION</span></div>
-<div id="sessions">場次載入中…</div>
-<div id="summary" class="summary">
-<div>目前已選擇 <b>0</b> 場企業說明會</div>
-<button id="submit" class="submit">確認送出報名</button>
-</div>
-<div id="status" class="status"></div>
-
-<div class="footer">國立臺北科技大學 研究發展處 就業輔導組｜115 秋季校園徵才系列活動</div>
-</div>
-</main>
-<script>
-const GAS_URL="https://script.google.com/macros/s/AKfycbyrk9C7Cul4fUIKwFhZd8fJ5xsp-JdmebLICIaAPuNBqNoxmjYLS0lfdhxYoRU8p6zqRw/exec";
-let sessions=[],selected=new Set();
-const $=id=>document.getElementById(id);
-const esc=s=>String(s??"").replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;");
-
-function getDepartmentValue(){
- const v=$("department").value;
- return v==="其他"?$("otherDepartment").value.trim():v;
+</select><div id="otherDepartmentWrap" hidden style="margin-top:8px"><label class="field" for="otherDepartment">其他系所</label><input id="otherDepartment" placeholder="請輸入系所／學位學程名稱"></div></div>
+<div><label class="field" for="grade">年級</label><select id="grade" required><option value="">請選擇</option><option>大一</option><option>大二</option><option>大三</option><option>大四</option><option>碩一</option><option>碩二</option><option>其他</option></select></div>
+<div class="full"><label class="field" for="email">Email</label><input id="email" type="email" autocomplete="email" placeholder="請輸入可正常收信的 Email" required></div>
+</div></section>
+<div class="section-head"><h2>選擇企業場次</h2><div class="toolbar"><button class="btn outline" type="button" id="refreshSessions">更新場次</button></div></div>
+<div id="sessionStatus" class="status info" role="status">場次載入中…</div>
+<div class="datebar" id="datebar" aria-label="依日期切換場次"></div>
+<p class="hint" id="dateHeading" style="margin:3px 0 11px"></p>
+<div id="sessions" class="session-grid"></div>
+<details class="card selection-detail" id="selectionDetail" hidden><summary>已選擇的場次</summary><ul id="selectionList" class="selection-list"></ul></details>
+<div id="status" class="status" role="status" aria-live="polite"></div>
+<div id="resultLink" style="margin-top:9px" hidden><a class="btn outline" href="query.html">前往報名查詢／QR 補寄</a></div>
+<div class="selection"><div>已選擇 <b id="selectedCount">0</b> 場企業說明會</div><button class="btn" id="submit" type="submit" disabled>確認送出報名</button></div>
+</form>
+<footer class="footer">國立臺北科技大學 研究發展處 就業輔導組｜116 春季校園徵才系列活動</footer>
+</main><script>
+"use strict";
+const $=id=>document.getElementById(id),cfg=window.NTUT_CONFIG||{};
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let sessions=[],selected=new Set(),activeDate="",busy=false,loading=false;
+function setupBanner(){
+ if(/^https:\/\//i.test(cfg.BANNER_URL||"")){const img=$("banner");img.onerror=()=>{img.hidden=true};img.src=cfg.BANNER_URL;img.hidden=false}
+ if(cfg.EVENT_DATE){$("dateLabel").textContent="活動日期";$("eventDate").textContent=cfg.EVENT_DATE}
+ if(cfg.VENUE)$("venue").textContent=cfg.VENUE;
+ if(/^https:\/\//i.test(cfg.LINE_URL||""))$("lineLink").href=cfg.LINE_URL;
 }
-$("department").addEventListener("change",()=>{
- const other=$("department").value==="其他";
- $("otherDepartmentWrap").style.display=other?"block":"none";
- if(!other)$("otherDepartment").value="";
-});
-function renderSummary(){$("summary").querySelector("div").innerHTML=`目前已選擇 <b>${selected.size}</b> 場企業說明會`}
+function groupKey(s){return String(s.date||"")+"｜"+String(s.weekday||"")}
+function msg(id,kind,text){$(id).className="status "+kind;$(id).textContent=text}
+function setBusy(v){busy=v;["studentId","name","department","otherDepartment","grade","email"].forEach(id=>$(id).disabled=v);render()}
+function groupSessions(){const m=new Map();sessions.forEach(s=>{const k=groupKey(s);if(!m.has(k))m.set(k,[]);m.get(k).push(s)});return m}
+function available(s){return Number(s.remaining)>0}
 function render(){
- const groups={};
- sessions.forEach(s=>{const k=`${s.date}__${s.weekday||""}`;(groups[k]??=[]).push(s)});
- $("sessions").innerHTML=Object.entries(groups).map(([k,items])=>{
-  const [d,w]=k.split("__");
-  return `<section class="date-block"><div class="date-head">${esc(d)}${w?`（${esc(w)}）`:""}</div>
-  <div class="sessions">${items.map(s=>{
-   const full=Number(s.remaining)<=0,on=selected.has(s.id);
-   return `<label class="session ${on?"selected":""} ${full?"full":""}">
-    <input type="checkbox" value="${esc(s.id)}" ${on?"checked":""} ${full?"disabled":""}>
-    <div class="s-top"><div class="time">${esc(s.time)}</div><div class="seat">${full?"已額滿":`剩 ${esc(s.remaining)} / ${esc(s.capacity)}`}</div></div>
-    <div class="company">${esc(s.company)}</div><div class="meta">${esc(s.venue||"")}</div>
-    <div class="choose">${full?"此場次已額滿":on?"✓ 已選擇":"＋ 我要報名"}</div>
-   </label>`;
-  }).join("")}</div></section>`;
- }).join("")||'<div class="status err" style="display:block">目前沒有開放報名的場次。</div>';
- document.querySelectorAll('.session input').forEach(el=>el.onchange=()=>{
-  el.checked?selected.add(el.value):selected.delete(el.value);render();renderSummary();
- });
+ const groups=groupSessions();if(!groups.has(activeDate))activeDate=groups.keys().next().value||"";
+ $("datebar").replaceChildren();
+ for(const [key,items] of groups){const d=items[0],button=document.createElement("button");button.type="button";button.className="date-btn";button.setAttribute("aria-pressed",String(key===activeDate));button.disabled=busy;button.innerHTML=esc(d.date)+(d.weekday?"（"+esc(d.weekday)+"）":"")+"<span>"+items.length+" 場"+(items.some(s=>selected.has(String(s.id)))?" · 已選 "+items.filter(s=>selected.has(String(s.id))).length:"")+"</span>";button.onclick=()=>{activeDate=key;render()};$("datebar").append(button)}
+ const items=groups.get(activeDate)||[];
+ $("dateHeading").textContent=items.length?items[0].date+" · "+items.length+" 場企業說明會":"";
+ $("sessions").innerHTML=items.map(s=>{const id=String(s.id),on=selected.has(id),full=!available(s);return '<label class="session '+(on?"selected ":"")+(full?"disabled":"")+'"><div><div class="time">'+esc(s.time)+'</div><div class="company">'+esc(s.company)+'</div><div class="venue">'+esc(s.venue||cfg.VENUE||"")+'</div></div><input type="checkbox" aria-label="'+esc(s.company+" "+s.time)+'" value="'+esc(id)+'" '+(on?"checked ":"")+(full||busy?"disabled":"")+'><div class="selectlabel"><span>'+(full?"已額滿":on?"已選擇":"選擇此場次")+'</span><span class="badge '+(full?"off":"")+'">'+(full?"名額已滿":"剩 "+esc(s.remaining)+" / "+esc(s.capacity))+'</span></div></label>'}).join("");
+ $("sessions").querySelectorAll("input").forEach(el=>el.onchange=()=>{el.checked?selected.add(el.value):selected.delete(el.value);render()});
+ $("selectedCount").textContent=selected.size;
+ $("selectionDetail").hidden=selected.size===0;
+ $("selectionList").innerHTML=sessions.filter(s=>selected.has(String(s.id))).map(s=>'<li><span>'+esc(s.date+" "+s.time+"｜"+s.company)+'</span><button class="remove" type="button" data-id="'+esc(s.id)+'" '+(busy?"disabled":"")+'>移除</button></li>').join("");
+ $("selectionList").querySelectorAll("button").forEach(b=>b.onclick=()=>{selected.delete(b.dataset.id);render()});
+ $("submit").disabled=busy||loading||!selected.size;
+ $("refreshSessions").disabled=busy||loading;
 }
 async function load(){
- try{
-  const r=await fetch(`${GAS_URL}?action=sessions&t=${Date.now()}`),d=await r.json();
-  if(!d.ok)throw new Error(d.message);sessions=d.sessions||[];render();renderSummary();
- }catch(e){$("sessions").innerHTML=`<div class="status err" style="display:block">${esc(e.message)}</div>`}
+ if(loading)return;loading=true;render();msg("sessionStatus","info","正在載入最新場次…");
+ try{const data=await window.NTUT_API.request("sessions",{},{get:true,timeout:30000});sessions=Array.isArray(data.sessions)?data.sessions:[];const valid=new Set(sessions.filter(available).map(s=>String(s.id)));const removed=[...selected].filter(s=>!valid.has(s)).length;selected=new Set([...selected].filter(s=>valid.has(s)));
+  if(!cfg.EVENT_DATE){const dates=[...new Set(sessions.map(s=>s.date).filter(Boolean))];$("eventDate").textContent=dates.length?(dates.length>1?dates[0]+" – "+dates.at(-1):dates[0]):"尚無開放場次"}
+  msg("sessionStatus",removed?"warn":"info",removed?"有 "+removed+" 個場次已額滿或關閉，已從選擇清單移除。":sessions.length?"":"目前沒有開放報名的場次。");
+ }catch(e){sessions=[];selected.clear();msg("sessionStatus","err",e.message||"無法載入場次，請稍後更新。");if(!cfg.EVENT_DATE)$("eventDate").textContent="尚未載入";}
+ finally{loading=false;render()}
 }
-function show(c,m){$("status").className=`status ${c}`;$("status").textContent=m;$("status").scrollIntoView({behavior:"smooth",block:"center"})}
-$("submit").onclick=async()=>{
- const data={studentId:$("studentId").value.trim(),name:$("name").value.trim(),department:getDepartmentValue(),grade:$("grade").value,email:$("email").value.trim(),sessionIds:[...selected]};
- if(!data.studentId||!data.name||!data.department||!data.grade||!data.email){
-  show("err",$("department").value==="其他"&&!$("otherDepartment").value.trim()?"你選擇了「其他」，請填寫系所名稱。":"請把學生資料填完整。");return;
- }
- if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email)){show("err","Email 格式不正確。");return}
- if(!data.sessionIds.length){show("err","請至少選擇一個企業場次。");return}
- const b=$("submit");b.disabled=true;b.textContent="送出中…";
+$("department").onchange=()=>{const yes=$("department").value==="其他";$("otherDepartmentWrap").hidden=!yes;$("otherDepartment").required=yes;if(!yes)$("otherDepartment").value=""};
+$("refreshSessions").onclick=load;
+$("registrationForm").onsubmit=async e=>{
+ e.preventDefault();if(busy||loading)return;
+ $("resultLink").hidden=true;
+ const data={studentId:$("studentId").value.trim(),name:$("name").value.trim(),department:$("department").value==="其他"?$("otherDepartment").value.trim():$("department").value,grade:$("grade").value,email:$("email").value.trim(),sessionIds:[...selected]};
+ if(!data.studentId||!data.name||!data.department||!data.grade||!data.email){msg("status","err","請填寫完整基本資料。");$("status").scrollIntoView({block:"center"});return}
+ if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email)){msg("status","err","Email 格式不正確。");return}
+ if(!data.sessionIds.length){msg("status","err","請至少選擇一個企業場次。");return}
+ setBusy(true);$("submit").textContent="送出中…";msg("status","info","正在確認名額及處理報名，請勿重複送出。");
  try{
-  const r=await fetch(GAS_URL,{method:"POST",body:JSON.stringify({action:"register",...data})}),d=await r.json();
-  if(!d.ok)throw new Error(d.message||"報名失敗");
-  show("ok",`報名成功！\n已完成 ${d.registeredCount} 個場次報名。\n請至 ${data.email} 查看報名通知與個人 QR Code。`);
-  selected.clear();await load();
- }catch(e){show("err",e.message)}finally{b.disabled=false;b.textContent="確認送出報名"}
+  const d=await window.NTUT_API.request("register",data,{timeout:90000});
+  selected.clear();$("resultLink").hidden=false;
+  if(d.emailSent===false)msg("status","warn","報名成功！已完成 "+d.registeredCount+" 場報名。\n確認信未能寄出，請至報名查詢頁確認資料並補寄 QR Code。請勿重複報名。");
+  else msg("status","ok","報名成功！已完成 "+d.registeredCount+" 場報名。\n請至 "+data.email+" 查看確認信。如曾報名過，請繼續使用原本的個人 QR Code。");
+  $("status").scrollIntoView({block:"center"});await load();
+ }catch(e){msg("status","err",e.server||e.local?e.message:"尚未取得報名結果。請先至報名查詢確認是否已成功，再決定是否重新送出。\n"+e.message);$("resultLink").hidden=false;$("status").scrollIntoView({block:"center"})}
+ finally{setBusy(false);$("submit").textContent="確認送出報名";}
 };
-load();
-</script>
-</body>
-</html>
+setupBanner();load();
+</script></body></html>
