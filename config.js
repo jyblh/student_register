@@ -6,7 +6,7 @@ window.NTUT_CONFIG = Object.freeze({
   BANNER_URL: "", // 選填：正式春季主視覺 HTTPS 圖片網址；留空使用文字版 Banner
   EVENT_DATE: "", // 選填：例如正式活動起訖日期；留空由目前開放的場次顯示日期
   VENUE: "第六教學大樓－國際會議廳",
-  LINE_URL: "https://line.me/R/ti/p/@ntutjob"
+  LINE_URL: "https://lin.ee/rqe616F"
 });
 
 // 學生頁及管理頁共用請求函式。掃描器因離線與逾時處理另有自己的請求邏輯。
