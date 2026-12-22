@@ -28,7 +28,7 @@ input:not([type=checkbox]),select{border-color:#c9dcb8;border-radius:12px;backgr
 .query-grid{margin-top:22px}.aside{background:linear-gradient(150deg,#eaf5d6,#fff4bd);border-radius:16px;padding:20px;color:#3a6841}.aside h2{color:#2d7041}.result-actions{background:#f3f8e6;border-radius:15px;padding:16px}
 @media(max-width:720px){main{width:calc(100% - 20px);padding-top:10px}.hero{border-radius:17px}.hero-inner{padding:21px;grid-template-columns:1fr;gap:15px}.hero-facts{border-left:0;border-top:1px solid #92b98b66;padding:12px 0 0}.quick{gap:8px}.quick a{padding:13px 12px}.hero h1{font-size:1.85rem}}
 @media(max-width:460px){.hero-inner{padding:18px 15px}.quick{grid-template-columns:1fr}.quick a{padding:12px 17px}.topbar{gap:8px}.hero h1{font-size:1.7rem}}
-</style></head><body><main>
+.external-session{cursor:default;border-color:#cddfb3;background:#fbfef5}.external-tag{grid-column:2;align-self:start;font-size:.72rem;background:#eaf3d7;color:#31634f;padding:4px 8px;border-radius:99px;font-weight:750}.external-link{display:inline-block;background:#31634f;color:white;padding:9px 15px;border-radius:9px;font-weight:800}.external-link:hover{background:#224239;color:white}\n</style></head><body><main>
 <header class="topbar"><div class="brand"><span class="brand-mark">TAIPEI TECH</span> 校園徵才｜116 春季</div><nav class="topnav"><a class="current" href="index.html">學生報名</a><a href="query.html">報名查詢</a></nav></header>
 <section class="hero"><img class="hero-img" id="banner" src="./banner-2027.webp" alt="2027 春季校園徵才活動：一見傾薪 Lemon Go 主視覺" loading="eager"><div class="hero-inner"><div><div class="hero-eyebrow">2027 春季校園徵才系列活動</div><h1>一見<em>傾薪</em><br>企業說明會</h1><p>探索企業、了解職缺及職涯方向。選擇希望參加的場次，完成線上報名後使用個人 QR Code 入場。</p></div><div class="hero-facts"><div><small id="dateLabel">目前開放場次日期</small><strong id="eventDate">場次載入中</strong></div><div><small>活動地點</small><strong id="venue">第六教學大樓－國際會議廳</strong></div></div></div></section>
 <nav class="quick" aria-label="學生入口"><a href="#register">立即報名 <small>填寫資料與選擇場次</small></a><a href="query.html">查詢報名／QR 補寄 <small>找回個人簽到 QR Code</small></a><a id="lineLink" href="https://lin.ee/rqe616F" target="_blank" rel="noopener noreferrer">活動 LINE <small>活動問題與最新公告</small></a></nav>
@@ -86,7 +86,7 @@ function setupBanner(){
  /* Banner is bundled locally to avoid Google Drive tracking-prevention failures. */
  if(cfg.EVENT_DATE){$("dateLabel").textContent="活動日期";$("eventDate").textContent=cfg.EVENT_DATE}
  if(cfg.VENUE)$("venue").textContent=cfg.VENUE;
- if(/^https:\/\//i.test(cfg.LINE_URL||""))$("lineLink").href=cfg.LINE_URL;
+ $("lineLink").href="https://lin.ee/rqe616F";
 }
 function groupKey(s){
  const raw=String(s.date||"").normalize("NFKC").replace(/\s+/g,"").trim();
@@ -103,7 +103,15 @@ function render(){
  for(const [key,items] of groups){const d=items[0],button=document.createElement("button");button.type="button";button.className="date-btn";button.setAttribute("aria-pressed",String(key===activeDate));button.disabled=busy;button.innerHTML=esc(d.date)+(d.weekday?"（"+esc(d.weekday)+"）":"")+"<span>"+items.length+" 場"+(items.some(s=>selected.has(String(s.id)))?" · 已選 "+items.filter(s=>selected.has(String(s.id))).length:"")+"</span>";button.onclick=()=>{activeDate=key;render()};$("datebar").append(button)}
  const items=groups.get(activeDate)||[];
  $("dateHeading").textContent=items.length?items[0].date+" · "+items.length+" 場企業說明會":"";
- $("sessions").innerHTML=items.map(s=>{const id=String(s.id),on=selected.has(id),full=!available(s);return '<label class="session '+(on?"selected ":"")+(full?"disabled":"")+'"><div><div class="time">'+esc(s.time)+'</div><div class="company">'+esc(s.company)+'</div><div class="venue">'+esc(s.venue||cfg.VENUE||"")+'</div></div><input type="checkbox" aria-label="'+esc(s.company+" "+s.time)+'" value="'+esc(id)+'" '+(on?"checked ":"")+(full||busy?"disabled":"")+'><div class="selectlabel"><span>'+(full?"已額滿":on?"已選擇":"選擇此場次")+'</span><span class="badge '+(full?"off":"")+'">'+(full?"名額已滿":"剩 "+esc(s.remaining)+" / "+esc(s.capacity))+'</span></div></label>'}).join("");
+ $("sessions").innerHTML=items.map(s=>{
+ const id=String(s.id),on=selected.has(id),external=s.external===true||s.registrationMode==="外部報名",full=!available(s);
+ const info='<div><div class="time">'+esc(s.time)+'</div><div class="company">'+esc(s.company)+'</div><div class="venue">'+esc(s.venue||cfg.VENUE||"")+'</div></div>';
+ if(external){
+   const url=String(s.externalUrl||"").trim(),validUrl=/^https:\/\/[^\\s]+$/i.test(url);
+   return '<article class="session external-session">'+info+'<span class="external-tag">企業自行報名及簽到</span><div class="selectlabel">'+(validUrl?'<a class="external-link" href="'+esc(url.replace(/"/g,"&quot;"))+'" target="_blank" rel="noopener noreferrer">前往企業報名網站 ↗</a>':'<span>企業報名連結尚未公布</span>')+'</div></article>';
+ }
+ return '<label class="session '+(on?"selected ":"")+(full?"disabled":"")+'">'+info+'<input type="checkbox" aria-label="'+esc(s.company+" "+s.time)+'" value="'+esc(id)+'" '+(on?"checked ":"")+(full||busy?"disabled":"")+'><div class="selectlabel"><span>'+(full?"已額滿":on?"已選擇":"選擇此場次")+'</span><span class="badge '+(full?"off":"")+'">'+(full?"名額已滿":"剩 "+esc(s.remaining)+" / "+esc(s.capacity))+'</span></div></label>';
+ }).join("");
  $("sessions").querySelectorAll("input").forEach(el=>el.onchange=()=>{el.checked?selected.add(el.value):selected.delete(el.value);render()});
  $("selectedCount").textContent=selected.size;
  $("selectionDetail").hidden=selected.size===0;
